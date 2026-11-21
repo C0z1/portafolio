@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Felix Yael Tavera Ramírez — AI & Software Engineer</title>
+<title>Felix Yael Tavera Ramírez — Software Developer · Retail tech, payments & AI</title>
+<meta name="description" content="Software developer from Monterrey, Mexico. I built and run a supermarket's point-of-sale system and the quantum computing lab TecMilenio uses to teach.">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
 
 <style>
@@ -213,20 +214,18 @@ footer{border-top:1px solid var(--border);padding:20px 52px;display:flex;justify
   <div class="logo"><div class="logo-dot"></div>FYTR.DEV</div>
   <ul class="nav-links">
     <li><a href="#whoami">WHOAMI</a></li>
+    <li><a href="#experience">EXPERIENCE</a></li>
     <li><a href="#skills">SKILLS</a></li>
-    <li><a href="#experience">EXP</a></li>
-    <li><a href="#ai">AI</a></li>
     <li><a href="#projects">PROJECTS</a></li>
-    <li><a href="#stack">STACK</a></li>
     <li><a href="#contact">CONTACT</a></li>
   </ul>
-  <div class="nav-status">● AVAILABLE</div>
+  <div class="nav-status">● OPEN TO REMOTE INTERNSHIPS</div>
   <button class="burger" id="burger"><span></span><span></span><span></span></button>
 </nav>
 
 <nav class="mnav" id="mnav">
-  <a href="#whoami">WHOAMI</a><a href="#skills">SKILLS</a><a href="#experience">EXP</a>
-  <a href="#ai">AI</a><a href="#projects">PROJECTS</a><a href="#stack">STACK</a><a href="#contact">CONTACT</a>
+  <a href="#whoami">WHOAMI</a><a href="#experience">EXPERIENCE</a><a href="#projects">PROJECTS</a>
+  <a href="#skills">SKILLS</a><a href="#contact">CONTACT</a>
 </nav>
 
 <button id="btop">▲ TOP</button>
@@ -236,13 +235,13 @@ footer{border-top:1px solid var(--border);padding:20px 52px;display:flex;justify
   <div class="vignette"></div>
   <div id="bh-wrap"><canvas id="bh-canvas"></canvas></div>
   <div class="hero-ov">
-    <div class="eyebrow">AI · FULL STACK · ML</div>
+    <div class="eyebrow">SOFTWARE · RETAIL TECH · AI · MONTERREY, MX</div>
     <div class="hname">Felix Yael<span class="sur">Tavera Ramírez</span></div>
     <div class="hrole" id="hrole"></div>
-    <div class="hbio">Investigo,Aprendo y Construyo tecnologías para mejorar la vida de las personas.</div>
+    <div class="hbio">I build software people actually use: the point of sale a supermarket runs on, the quantum lab my university teaches with, and AI agents that write and review their own code.</div>
     <div class="hbtns">
-      <button class="btn-p" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">VER PROYECTOS</button>
-      <button class="btn-g" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">CONTACTO</button>
+      <button class="btn-p" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">SEE MY WORK</button>
+      <button class="btn-g" onclick="window.open('cv.pdf','_blank')">DOWNLOAD CV</button>
     </div>
   </div>
 </section>
@@ -254,10 +253,41 @@ footer{border-top:1px solid var(--border);padding:20px 52px;display:flex;justify
   <div class="neb neb-a"></div>
   <div class="wrap">
     <div class="slabel r">WHOAMI</div>
-    <div class="stitle r d1">AI engineer,<br>product <em>builder</em></div>
+    <div class="stitle r d1">Software that runs<br>a real <em>business</em></div>
     <div class="who-text r d2" style="max-width:640px">
-      <p>I create and build software that <strong>helps users and companies getting things done easier</strong> — complete systems that scale.</p>
-      <p>Three fronts: AI product engineering (multimodal assistants, LLM integration, tool execution), full-stack delivery (frontend + backend, auth, APIs, deployment) and data & ML (prediction pipelines, feature engineering, applied models).</p>
+      <p>I'm a Software Development Engineering student at TecMilenio (GPA 92/100) in Monterrey, Mexico. For the last 6 months I've been <strong>building and running the point-of-sale system of a supermarket</strong> — the thing the cashiers use every day — and <strong>the quantum computing lab TecMilenio uses to teach</strong>.</p>
+      <p>I care about software that keeps working when things go wrong: registers that sell without internet, releases that pass an end-to-end sale on two registers before they ship, and data you can trust. I also build with AI every day — multi-agent workflows where one model writes code and another reviews every commit.</p>
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="neb"></div>
+  <div class="wrap">
+    <div class="slabel r">EXPERIENCE</div>
+    <div class="stitle r d1">Where I've <em>shipped</em></div>
+    <div class="exp-list r d2">
+      <div class="exp-row">
+        <div><div class="exp-chip">May 2026 – now</div><div class="exp-type">6 MONTHS · IN PRODUCTION</div></div>
+        <div>
+          <div class="exp-role">Software Developer</div>
+          <div class="exp-co">LA NUBE MINI SUPERMARKET · MONTERREY</div>
+          <div class="exp-desc">Replaced the store's commercial POS with a system I built for 2 registers and a butcher counter with a label-printing scale. Offline-first: the store keeps selling without internet. Migrated 13,969 products from the old SQL Server system, integrated card payments with Mercado Pago terminals, built anti-fraud controls (manager PIN approval, an audit log the database refuses to edit) and a phone panel where managers update prices by scanning barcodes with the camera.</div>
+          <div class="ptags" style="margin-top:12px"><span class="tag">Python</span><span class="tag">Django</span><span class="tag">React</span><span class="tag">PostgreSQL</span><span class="tag">Docker</span><span class="tag">GitHub Actions</span></div>
+        </div>
+      </div>
+      <div class="exp-row">
+        <div><div class="exp-chip">May 2026 – now</div><div class="exp-type">6 MONTHS · IN USE</div></div>
+        <div>
+          <div class="exp-role">Software Developer · Quantum Lab</div>
+          <div class="exp-co">TECMILENIO UNIVERSITY</div>
+          <div class="exp-desc">Built the desktop lab TecMilenio uses to teach quantum computing: 6 algorithms (Grover, Shor, QFT, teleportation and more) in 3D, step by step. Own C++ simulation engine up to 20 qubits, automatically validated against Qiskit with 10<sup>-16</sup> error; computation runs in a separate process so rendering stays at 60 fps.</div>
+          <div class="ptags" style="margin-top:12px"><span class="tag">C++20</span><span class="tag">Eigen3</span><span class="tag">ZeroMQ</span><span class="tag">Electron</span><span class="tag">Three.js</span><span class="tag">Qiskit</span></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -274,26 +304,28 @@ footer{border-top:1px solid var(--border);padding:20px 52px;display:flex;justify
       <div>
         <div class="scat">LANGUAGES</div>
         <div class="tags">
-          <span class="stag">Python</span><span class="stag">TypeScript</span><span class="stag">Dart</span><span class="stag">SQL</span><span class="stag">Bash</span>
+          <span class="stag">Python</span><span class="stag">TypeScript</span><span class="stag">JavaScript</span><span class="stag">C++</span><span class="stag">SQL</span><span class="stag">Bash</span>
         </div>
-        <div class="scat">FRONTEND / MOBILE</div>
+        <div class="scat">FRAMEWORKS</div>
         <div class="tags">
-          <span class="stag">Flutter</span><span class="stag">Next.js 14</span><span class="stag">React</span><span class="stag">Tailwind CSS</span><span class="stag">Three.js</span>
+          <span class="stag">Django</span><span class="stag">FastAPI</span><span class="stag">React</span><span class="stag">Next.js</span><span class="stag">Tailwind CSS</span><span class="stag">Three.js</span><span class="stag">Electron</span><span class="stag">Tauri</span>
         </div>
-        <div class="scat">BACKEND & INFRA</div>
+        <div class="scat">AI</div>
+        <div class="tags">
+          <span class="stag">Claude</span><span class="stag">DeepSeek</span><span class="stag">LLaMA fine-tuning</span><span class="stag">Multi-agent workflows</span><span class="stag">Whisper</span><span class="stag">Neural TTS</span><span class="stag">scikit-learn</span>
+        </div>
+        <div class="scat">INFRA</div>
         <div class="tags" style="margin-bottom:0">
-          <span class="stag">FastAPI</span><span class="stag">PostgreSQL</span><span class="stag">DuckDB</span><span class="stag">Docker</span><span class="stag">Vercel</span><span class="stag">Render</span>
+          <span class="stag">PostgreSQL</span><span class="stag">SQL Server</span><span class="stag">Docker</span><span class="stag">GitHub Actions</span><span class="stag">Ubuntu / Arch Linux</span><span class="stag">Cloudflare Workers</span><span class="stag">Tailscale</span><span class="stag">Vercel</span>
         </div>
       </div>
       <div>
-        <div class="scat">PROFICIENCY</div>
-        <div class="profs">
-          <div class="prow"><div class="plbl">AI / LLM integration</div><div class="pbar"><div class="pfill" data-w="95"></div></div><div class="ppct">95%</div></div>
-          <div class="prow"><div class="plbl">Python / ML</div><div class="pbar"><div class="pfill" data-w="92"></div></div><div class="ppct">92%</div></div>
-          <div class="prow"><div class="plbl">Flutter / Mobile</div><div class="pbar"><div class="pfill" data-w="88"></div></div><div class="ppct">88%</div></div>
-          <div class="prow"><div class="plbl">Full-Stack delivery</div><div class="pbar"><div class="pfill" data-w="87"></div></div><div class="ppct">87%</div></div>
-          <div class="prow"><div class="plbl">Databases & APIs</div><div class="pbar"><div class="pfill" data-w="85"></div></div><div class="ppct">85%</div></div>
-          <div class="prow"><div class="plbl">DevOps / Deploy</div><div class="pbar"><div class="pfill" data-w="78"></div></div><div class="ppct">78%</div></div>
+        <div class="scat">BY THE NUMBERS</div>
+        <div class="ai-card" style="display:grid;gap:18px">
+          <div><div class="ai-ctitle">13,969</div><div class="ai-csub">PRODUCTS MIGRATED TO THE NEW POS</div></div>
+          <div><div class="ai-ctitle">340+ commits · 42 releases</div><div class="ai-csub">RACHA, IN 2 WEEKS, WITH AI AGENTS</div></div>
+          <div><div class="ai-ctitle">20 qubits · 10<sup>-16</sup> error</div><div class="ai-csub">QUANTUM ENGINE VALIDATED AGAINST QISKIT</div></div>
+          <div><div class="ai-ctitle">2 registers · 1 scale · offline-first</div><div class="ai-csub">EVERY RELEASE PASSES AN END-TO-END SALE FIRST</div></div>
         </div>
       </div>
     </div>
@@ -313,6 +345,26 @@ footer{border-top:1px solid var(--border);padding:20px 52px;display:flex;justify
       <div class="prow">
         <div class="pnum">001</div>
         <div>
+          <div class="pname">Racha — Data-driven League of Legends coach</div>
+          <div class="pdesc">Desktop app that reads your match history, finds the mistakes you repeat and, in champ select, builds a 3-rule plan against your opponent. Serverless backend on Cloudflare with Google login and SHA-256-verified auto-update. Built with a multi-agent workflow: 340+ commits and 42 releases in two weeks.</div>
+          <div class="ptags"><span class="tag">Python</span><span class="tag">Riot API</span><span class="tag">Cloudflare Workers</span><span class="tag">Three.js</span><span class="tag">Claude</span></div>
+        </div>
+        <div class="pmeta"><div class="pstatus">OPEN SOURCE · LIVE</div><a href="https://c0z1.github.io/racha.gg/" class="plink" target="_blank">live →</a><br><a href="https://github.com/C0z1/racha.gg" class="plink" target="_blank">github →</a></div>
+      </div>
+
+      <div class="prow">
+        <div class="pnum">002</div>
+        <div>
+          <div class="pname">Kana Pad — Japanese with an Xbox controller</div>
+          <div class="pdesc">Offline installable app for JLPT N5–N3: ~3,000 words, 613 kanji with graded strokes, neural Japanese voices (Kokoro-82M), FSRS spaced repetition and gamepad vibration.</div>
+          <div class="ptags"><span class="tag">JavaScript</span><span class="tag">PWA</span><span class="tag">Tauri</span><span class="tag">Kokoro TTS</span><span class="tag">FSRS</span></div>
+        </div>
+        <div class="pmeta"><div class="pstatus">LIVE</div><a href="https://c0z1.github.io/kana-pad/" class="plink" target="_blank">live →</a><br><a href="https://github.com/C0z1/kana-pad" class="plink" target="_blank">github →</a></div>
+      </div>
+
+      <div class="prow">
+        <div class="pnum">003</div>
+        <div>
           <div class="pname">ASTRA — Multimodal AI assistant</div>
           <div class="pdesc">Flutter + FastAPI. Text, voice, image — LLM responses, tool execution, persistent memory, Spotify / weather / maps. Whisper voice, wake-word, file ingestion, encrypted storage.</div>
           <div class="ptags"><span class="tag">Flutter</span><span class="tag">FastAPI</span><span class="tag">Groq / LLM</span><span class="tag">Whisper</span><span class="tag">HTTP/SSE</span></div>
@@ -321,7 +373,7 @@ footer{border-top:1px solid var(--border);padding:20px 52px;display:flex;justify
       </div>
 
       <div class="prow">
-        <div class="pnum">002</div>
+        <div class="pnum">004</div>
         <div>
           <div class="pname">SteamSense — Buy or Wait?</div>
           <div class="pdesc">ML product analyzing years of Steam price history to predict whether to buy now or wait. Full web UI + API + Steam OpenID auth + scikit-learn pipeline deployed end-to-end.</div>
@@ -331,23 +383,13 @@ footer{border-top:1px solid var(--border);padding:20px 52px;display:flex;justify
       </div>
 
       <div class="prow">
-        <div class="pnum">003</div>
+        <div class="pnum">005</div>
         <div>
           <div class="pname">Liz — Local conversational AI</div>
           <div class="pdesc">Fully local Python AI on a fine-tuned LLaMA 3.0 model — learns from user interaction, integrated directly into Discord as a bot.</div>
           <div class="ptags"><span class="tag">Python</span><span class="tag">LLaMA 3.0</span><span class="tag">Fine-tuning</span><span class="tag">Discord Bot</span></div>
         </div>
-        <div class="pmeta"><div class="pstatus">LOCAL AI</div><a href="#" class="plink">github →</a></div>
-      </div>
-
-      <div class="prow">
-        <div class="pnum">004</div>
-        <div>
-          <div class="pname">EchoBuzz — Discord bot</div>
-          <div class="pdesc">Discord bot bridging Spotify and Rayo APIs — playback control, info queries and profile lookups directly from a server.</div>
-          <div class="ptags"><span class="tag">Discord Bot</span><span class="tag">Spotify API</span><span class="tag">Rayo API</span></div>
-        </div>
-        <div class="pmeta"><div class="pstatus">DISCORD · APIs</div><a href="https://github.com/C0z1/echobuzz" class="plink" target="_blank">github →</a></div>
+        <div class="pmeta"><div class="pstatus">LOCAL AI</div></div>
       </div>
 
     </div>
@@ -364,18 +406,19 @@ footer{border-top:1px solid var(--border);padding:20px 52px;display:flex;justify
     <div class="stitle r d1">Open a <em>channel</em></div>
     <div class="con-grid r d2">
       <div class="con-text">
-        <p>Looking for someone who ships AI systems end to end — reach out.</p>
-        <p>Available for full-time roles, internships and freelance projects in AI / full-stack / ML.</p>
+        <p>Looking for someone who ships software that real people depend on — let's talk.</p>
+        <p>Open to remote internships in software, AI and data. Based in Monterrey, Mexico (UTC-6).</p>
         <div class="con-links">
           <a href="mailto:felixyael81@gmail.com" class="clink">felixyael81@gmail.com <span class="carr">→</span></a>
           <a href="https://github.com/C0z1" target="_blank" class="clink">github.com/C0z1 <span class="carr">→</span></a>
-          <a href="#" class="clink">Download CV <span class="carr">→</span></a>
+          <a href="https://www.linkedin.com/in/felix-tavera-ramirez" target="_blank" class="clink">linkedin.com/in/felix-tavera-ramirez <span class="carr">→</span></a>
+          <a href="cv.pdf" target="_blank" class="clink">Download CV (PDF) <span class="carr">→</span></a>
         </div>
       </div>
       <div class="con-card">
         <div class="con-clabel">DIRECT CHANNEL</div>
         <div class="con-email">felixyael81@gmail.com</div>
-        <div class="con-sub">Full-time · internships · freelance — AI / full-stack / ML.</div>
+        <div class="con-sub">Remote internships · software, AI and data.</div>
         <button class="btn-p" onclick="window.location.href='mailto:felixyael81@gmail.com'">SEND MESSAGE →</button>
       </div>
     </div>
@@ -383,8 +426,8 @@ footer{border-top:1px solid var(--border);padding:20px 52px;display:flex;justify
 </section>
 
 <footer>
-  <div class="fcopy">© 2025 Felix Yael Tavera Ramírez</div>
-  <div class="fcoord">AI · FULL STACK · ML</div>
+  <div class="fcopy">© 2026 Felix Yael Tavera Ramírez</div>
+  <div class="fcoord">25.67°N 100.31°W · MONTERREY</div>
 </footer>
 
 <script>
@@ -624,7 +667,7 @@ footer{border-top:1px solid var(--border);padding:20px 52px;display:flex;justify
 /* TYPEWRITER */
 (function(){
   const el=document.getElementById('hrole');if(!el)return;
-  const ph=['AI Product Engineer','Full-Stack Developer','ML Systems Builder','LLM Integration Specialist'];
+  const ph=['Software Developer','Retail tech & payments','Offline-first systems','AI agents that code and review'];
   let pi=0,ci=0,del=false;
   function tick(){const p=ph[pi];
     if(!del){el.innerHTML=p.slice(0,ci+1)+'<span class="tcur"></span>';ci++;if(ci>=p.length){del=true;setTimeout(tick,1800);return;}}
@@ -665,7 +708,7 @@ footer{border-top:1px solid var(--border);padding:20px 52px;display:flex;justify
 /* NAV ACTIVE */
 (function(){
   const links=document.querySelectorAll('.nav-links a');
-  const ids=['whoami','skills','experience','ai','projects','stack','contact'];
+  const ids=['whoami','experience','skills','projects','contact'];
   window.addEventListener('scroll',()=>{
     let cur='';ids.forEach(id=>{const el=document.getElementById(id);if(el&&scrollY>=el.offsetTop-80)cur=id;});
     links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
