@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Racha — Case study · Felix Yael Tavera Ramírez</title>
+<meta name="description" content="How I built Racha, a free Windows companion for League of Legends that turns your own match history into a 3-rule plan, a live comparison and a post-game review.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#020810;--bg2:#050d1a;--bg3:#091525;
+  --fg:#cce4f7;--fg2:#7aa8cc;--muted:#2d5070;
+  --border:#0a1c30;--border2:#102840;
+  --accent:#38b6ff;--accent2:#1a8fd1;--accent-dim:#38b6ff20;
+  --cyan:#7dd3fc;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+  --disp:'Space Grotesk',system-ui,sans-serif;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--disp);line-height:1.65;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse 70% 50% at 70% 0%,#38b6ff12,transparent 60%),radial-gradient(ellipse 50% 40% at 10% 30%,#1e90d40e,transparent 60%)}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 48px;background:rgba(3,8,18,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.logo{font-family:var(--mono);font-size:12px;letter-spacing:.15em;color:var(--accent);display:flex;align-items:center;gap:8px}
+.logo-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.2}}
+nav .back{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--muted);text-decoration:none}
+nav .back:hover{color:var(--cyan)}
+main{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:120px 48px 80px}
+.eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:var(--accent);opacity:.8;margin-bottom:18px}
+h1{font-size:clamp(44px,7vw,80px);font-weight:700;letter-spacing:-.03em;line-height:.95;color:#fff}
+.sub{font-size:clamp(18px,2.4vw,24px);font-weight:300;color:var(--fg2);margin:16px 0 26px;max-width:680px}
+.lede{font-size:15px;color:var(--fg2);max-width:660px;margin-bottom:34px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:56px}
+.btn{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;border-radius:2px;padding:12px 22px;text-decoration:none}
+.btn.p{background:linear-gradient(135deg,#1a6fa8,#38b6ff);color:#fff}
+.btn.p:hover{box-shadow:0 0 28px #38b6ff55;text-decoration:none}
+.btn.g{border:1px solid #38b6ff28;color:var(--cyan)}
+.btn.g:hover{border-color:var(--accent);text-decoration:none}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:72px}
+.fact{background:var(--bg2);padding:18px 20px}
+.fact .k{font-family:var(--mono);font-size:9px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase;margin-bottom:6px}
+.fact .v{font-size:14px;color:var(--fg)}
+section{margin-bottom:64px}
+.slabel{font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:var(--accent);margin-bottom:10px}
+h2{font-size:28px;font-weight:600;letter-spacing:-.01em;color:#fff;margin-bottom:16px}
+h2 em{font-style:normal;color:var(--accent)}
+p{font-size:15px;color:var(--fg2);max-width:700px;margin-bottom:14px}
+p strong{color:var(--fg);font-weight:500}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.card{border:1px solid var(--border);background:linear-gradient(180deg,var(--bg2),#030a13);padding:22px 22px 20px;border-radius:3px}
+.card h3{font-size:15px;font-weight:600;color:#fff;margin-bottom:8px}
+.card p{font-size:13.5px;color:var(--fg2);margin:0}
+.num{font-family:var(--mono);font-size:11px;color:var(--accent);margin-bottom:10px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-top:24px}
+.stat{background:var(--bg2);padding:22px}
+.stat .v{font-family:var(--mono);font-size:26px;color:#fff;letter-spacing:-.02em}
+.stat .v span{font-size:13px;color:var(--accent)}
+.stat .k{font-size:12px;color:var(--fg2);margin-top:6px;line-height:1.5}
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+.flow .box{border:1px solid var(--border);border-left:2px solid var(--accent);background:var(--bg2);padding:18px;border-radius:2px}
+.flow .box h4{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--cyan);margin-bottom:8px}
+.flow .box p{font-size:13px;margin:0}
+ul.plain{list-style:none;margin-top:16px}
+ul.plain li{position:relative;padding-left:18px;margin-bottom:10px;font-size:14.5px;color:var(--fg2);max-width:700px}
+ul.plain li::before{content:"";position:absolute;left:0;top:10px;width:6px;height:6px;background:var(--accent);border-radius:50%}
+ul.plain li strong{color:var(--fg);font-weight:500}
+blockquote{border-left:2px solid var(--accent);padding:6px 0 6px 18px;margin:22px 0;font-size:16px;font-weight:300;color:var(--fg);max-width:620px}
+footer{border-top:1px solid var(--border);margin-top:40px;padding-top:26px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--muted)}
+footer a{color:var(--fg2)}
+@media(max-width:780px){
+  nav{padding:0 20px}
+  main{padding:96px 20px 56px}
+  .facts,.stats,.flow,.grid2{grid-template-columns:1fr}
+  .flow .box{border-left-width:2px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="logo"><span class="logo-dot"></span>FELIX Y. TAVERA</span>
+  <a class="back" href="index.html">&larr; PORTFOLIO</a>
+</nav>
+
+<main>
+
+  <div class="eyebrow">CASE STUDY · 001 · NOV 2026</div>
+  <h1>Racha</h1>
+  <div class="sub">A League of Legends coach that tells you what makes <em>you</em> lose — built from your own matches.</div>
+  <p class="lede">Racha is a free, open-source Windows companion for League of Legends. It reads your match history, finds the mistakes you repeat and, in champ select, turns your numbers into three rules for that match. I designed, built and shipped it: 44 releases in six weeks, from the first prototype to v0.34.0.</p>
+
+  <div class="cta">
+    <a class="btn p" href="https://c0z1.github.io/racha.gg/en/" target="_blank">Live site</a>
+    <a class="btn g" href="https://github.com/C0z1/racha.gg" target="_blank">GitHub</a>
+    <a class="btn g" href="https://github.com/C0z1/racha.gg/releases/latest" target="_blank">Download for Windows</a>
+  </div>
+
+  <div class="facts">
+    <div class="fact"><div class="k">Role</div><div class="v">Founder, designer &amp; sole developer</div></div>
+    <div class="fact"><div class="k">Timeline</div><div class="v">Nov 7 – Dec 16, 2026 · v0.1 → v0.34</div></div>
+    <div class="fact"><div class="k">Stack</div><div class="v">Python · Riot API · Cloudflare Workers · D1 · SQLite</div></div>
+    <div class="fact"><div class="k">Status</div><div class="v">Open source · live · production key pending</div></div>
+  </div>
+
+  <section>
+    <div class="slabel">THE PROBLEM</div>
+    <h2>Guides tell you how a Challenger plays. <em>They don't tell you what you're doing wrong.</em></h2>
+    <p>Every League of Legends player already has the data: hundreds of matches. The advice available is generic — "farm more", "ward more" — because it is written for everyone and no one. <strong>Racha uses your own history to find the pattern that is holding you back</strong>, and shows it at the exact moment it matters: before the game, during it and right after.</p>
+  </section>
+
+  <section>
+    <div class="slabel">WHAT I BUILT</div>
+    <h2>Four moments, one app that <em>shows up on its own</em></h2>
+    <div class="grid2">
+      <div class="card">
+        <div class="num">01 · CHAMP SELECT</div>
+        <h3>Your record and 3 rules for this game</h3>
+        <p>Your record against that rival, your win rate with the champion, the expected outcome and three rules pulled from your numbers. If roles aren't revealed yet, Racha waits instead of guessing wrong. One click imports the rune page.</p>
+      </div>
+      <div class="card">
+        <div class="num">02 · IN GAME</div>
+        <h3>A comparison against your own winning self</h3>
+        <p>A transparent strip over the HUD (drawn with Pillow, no injection, no memory reading) compares your deaths, CS and level against the median of your own victories with that champion, minute by minute. Data only — never instructions.</p>
+      </div>
+      <div class="card">
+        <div class="num">03 · AFTER THE GAME</div>
+        <h3>The mistakes you repeat, with the exact minute</h3>
+        <p>Up to three key moments of the match, the errors that show up again and again in your last 20 games, each with its minute so you can find it in the replay — and one thing to try next time.</p>
+      </div>
+      <div class="card">
+        <div class="num">04 · YOUR CHAMPIONS</div>
+        <h3>Who you really win with</h3>
+        <p>Win rate and last five games per champion, best and worst matchups, and Master+ builds and matchup stats by level window, aggregated without player names. Plus a summary of the patch notes that affect your champions.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="slabel">ARCHITECTURE</div>
+    <h2>Small pieces, <em>each doing one job</em></h2>
+    <div class="flow">
+      <div class="box"><h4>DESKTOP APP</h4><p>Python local server that serves the UI in an Edge app window. Starts with LoL and switches screen by game phase. Overlay drawn with Pillow.</p></div>
+      <div class="box"><h4>DATA SOURCES</h4><p>Riot API (through my backend), the client's local API (LCU) and the Live Client Data API. Matches indexed in SQLite for instant reads.</p></div>
+      <div class="box"><h4>CLOUDFLARE BACKEND</h4><p>Worker proxy that keeps the Riot key out of the client, allowlists endpoints and caches responses. D1 holds public aggregates (builds, matchups) and optional accounts.</p></div>
+    </div>
+    <ul class="plain">
+      <li><strong>Key never ships:</strong> the Riot key lives only in my backend; the client never sees it.</li>
+      <li><strong>Allowlisted proxy:</strong> every path and query is validated; anything outside the allowlist returns 404.</li>
+      <li><strong>Everything local by default:</strong> your matches and settings stay on your PC. The cloud account is optional and deletable with one button.</li>
+      <li><strong>Safe updates:</strong> the installer verifies SHA-256 and installs in place, never mid-match.</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="slabel">WHAT I MEASURED</div>
+    <h2>Speed was a feature, <em>so I made it one</em></h2>
+    <div class="stats">
+      <div class="stat"><div class="v">0.15<span> s</span></div><div class="k">Champ select load, down from 4 s after indexing each match in SQLite</div></div>
+      <div class="stat"><div class="v">0.6<span> s</span></div><div class="k">Profile build, down from 7 s</div></div>
+      <div class="stat"><div class="v">0.4<span> s</span></div><div class="k">Post-game review, down from 5 s</div></div>
+      <div class="stat"><div class="v">876</div><div class="k">Automated test functions, run on every change on Windows and Ubuntu</div></div>
+      <div class="stat"><div class="v">416</div><div class="k">Commits from v0.1 to v0.34.0, Nov 7 – Dec 16, 2026</div></div>
+      <div class="stat"><div class="v">44</div><div class="k">Releases shipped with an installer</div></div>
+    </div>
+    <blockquote>"Every match is processed once. Once the data is in SQLite, a second load is nearly free."</blockquote>
+  </section>
+
+  <section>
+    <div class="slabel">THE HARD PART</div>
+    <h2>Building inside Riot's rules <em>without slowing down</em></h2>
+    <p>Racha reads the same data Riot offers to any app and writes nothing except the player's rune page when they press the button. It never picks, bans, accepts games, shows enemy timers or hidden information. That discipline shaped the whole architecture: a server-side cache, an endpoint allowlist, a public fair-play page listing every API, and invite-only distribution while Riot reviews the production key application (app 904596).</p>
+    <p>I opened a support ticket with Riot with screenshots of every in-game view to get the remaining questions settled. <strong>That review is the only thing left before opening Racha to the public.</strong></p>
+  </section>
+
+  <section>
+    <div class="slabel">WHAT'S NEXT</div>
+    <h2>The next version</h2>
+    <ul class="plain">
+      <li><strong>Production key:</strong> waiting on Riot's review (pending since November).</li>
+      <li><strong>Public distribution:</strong> open the app to everyone, with Riot sign-on if required.</li>
+      <li><strong>Hardening what exists:</strong> wider testing with invited players and the fixes that come out of it.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <span>FELIX YAEL TAVERA RAMÍREZ · MONTERREY, MX</span>
+    <span><a href="index.html">PORTFOLIO</a> · <a href="https://github.com/C0z1/racha.gg">racha.gg</a> · <a href="https://c0z1.github.io/racha.gg/en/">LIVE</a></span>
+  </footer>
+
+</main>
+</body>
+</html>
